@@ -16,7 +16,7 @@ export default function SummaryView({ workflows, answers, onSelect, onDownload }
 
   return (
     <div className="main">
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '6px' }}>
+      <div className="summary-header" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '6px' }}>
         <h1 className="page-title" style={{ marginBottom: 0 }}>Summary</h1>
         <button
           className="download-btn"

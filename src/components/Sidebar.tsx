@@ -8,43 +8,41 @@ interface SidebarProps {
   answers: Answers;
   current: CurrentView;
   onSelect: (view: CurrentView) => void;
+  isOpen: boolean;
+  onClose: () => void;
 }
-
-const GROUPS: Array<'PR' | 'Marketing' | 'Creative'> = ['PR', 'Marketing', 'Creative'];
 
 function getBadgeStyle(wfId: number, answers: Answers): React.CSSProperties {
   const wfAnswers = answers[wfId];
   const answeredCount = wfAnswers ? Object.keys(wfAnswers).length : 0;
-
   if (answeredCount < CRITERIA.length) {
-    return {
-      background: DEFAULT_COLORS.bg,
-      color: DEFAULT_COLORS.dark,
-    };
+    return { background: DEFAULT_COLORS.bg, color: DEFAULT_COLORS.dark };
   }
-
   const score = totalScore(wfId, answers);
   const { category } = getCategory(score, wfAnswers);
   const colors = CATEGORY_COLORS[category as CategoryKey];
-  return {
-    background: colors.bg,
-    color: colors.dark,
-  };
+  return { background: colors.bg, color: colors.dark };
 }
 
 function getBadgeLabel(wfId: number, answers: Answers): string {
   const wfAnswers = answers[wfId];
   const answeredCount = wfAnswers ? Object.keys(wfAnswers).length : 0;
-
   if (answeredCount === 0) return '—';
-  const score = totalScore(wfId, answers);
-  return String(score);
+  return String(totalScore(wfId, answers));
 }
 
-export default function Sidebar({ workflows, answers, current, onSelect }: SidebarProps) {
+export default function Sidebar({ workflows, answers, current, onSelect, isOpen, onClose }: SidebarProps) {
+  // Derive ordered unique groups from the workflow list
+  const groups = Array.from(new Set(workflows.map(wf => wf.group)));
+
   return (
-    <nav className="sidebar">
-      {GROUPS.map((group, groupIdx) => {
+    <nav className={`sidebar${isOpen ? ' sidebar--open' : ''}`}>
+      {/* Mobile close button */}
+      <button className="sidebar-close" aria-label="Close menu" onClick={onClose}>
+        ✕
+      </button>
+
+      {groups.map((group, groupIdx) => {
         const groupWorkflows = workflows.filter(wf => wf.group === group);
         return (
           <div key={group}>
@@ -57,10 +55,7 @@ export default function Sidebar({ workflows, answers, current, onSelect }: Sideb
                 onClick={() => onSelect(wf.id)}
               >
                 <span>{wf.title}</span>
-                <span
-                  className="wf-badge"
-                  style={getBadgeStyle(wf.id, answers)}
-                >
+                <span className="wf-badge" style={getBadgeStyle(wf.id, answers)}>
                   {getBadgeLabel(wf.id, answers)}
                 </span>
               </button>
