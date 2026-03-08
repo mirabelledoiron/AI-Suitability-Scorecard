@@ -1,0 +1,58 @@
+:root {
+  /* Background & text */
+  --color-bg: #f5f5f3;
+  --color-text: #1a1a1a;
+
+  /* Sidebar */
+  --color-sidebar-bg: #111;
+  --color-sidebar-text: #888;
+  --color-sidebar-divider: #222;
+
+  /* Cards */
+  --color-card-border: #e8e8e8;
+  --color-card-bg: #ffffff;
+
+  /* Category: no-fit (red) */
+  --color-no-fit: #e53e3e;
+  --color-no-fit-bg: #fee2e2;
+  --color-no-fit-dark: #991b1b;
+
+  /* Category: automation (amber/orange) */
+  --color-automation: #dd6b20;
+  --color-automation-bg: #fed7aa;
+  --color-automation-dark: #9a3412;
+
+  /* Category: ai-assisted (blue) */
+  --color-ai-assisted: #2563eb;
+  --color-ai-assisted-bg: #dbeafe;
+  --color-ai-assisted-dark: #1e40af;
+
+  /* Category: ai-system (green) */
+  --color-ai-system: #16a34a;
+  --color-ai-system-bg: #dcfce7;
+  --color-ai-system-dark: #166534;
+
+  /* Default / unanswered (gray) */
+  --color-default: #9ca3af;
+  --color-default-bg: #f3f4f6;
+  --color-default-dark: #6b7280;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --main-padding-top: 52px;
+  --main-padding-x: 56px;
+  --main-padding-bottom: 80px;
+  --card-padding-y: 22px;
+  --card-padding-x: 24px;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif;
+  --font-size-xs: 10px;
+  --font-size-sm: 11px;
+  --font-size-base: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 26px;
+  --font-size-3xl: 36px;
+}
