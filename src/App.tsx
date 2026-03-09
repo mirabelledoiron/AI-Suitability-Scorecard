@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar';
 import WorkflowView from './components/WorkflowView';
 import SummaryView from './components/SummaryView';
 import MethodologyView from './components/MethodologyView';
+import HomePage from './components/HomePage';
 import { downloadCSV } from './report';
 
 const LS_ANSWERS_KEY = 'scorecard-answers-v1';
@@ -34,13 +35,13 @@ function loadAnswers(): Answers {
 function loadView(): CurrentView {
   try {
     const raw = localStorage.getItem(LS_VIEW_KEY);
-    if (!raw) return 1;
+    if (!raw) return 'home';
     const parsed = JSON.parse(raw) as CurrentView;
-    if (parsed === 'summary' || parsed === 'methodology') return parsed;
+    if (parsed === 'summary' || parsed === 'methodology' || parsed === 'home') return parsed;
     if (typeof parsed === 'number' && parsed >= 1) return parsed;
-    return 1;
+    return 'home';
   } catch {
-    return 1;
+    return 'home';
   }
 }
 
@@ -121,7 +122,7 @@ export default function App() {
 
   const currentTitle =
     currentWorkflow?.title ??
-    (current === 'summary' ? 'Summary' : 'Scoring Methodology');
+    (current === 'summary' ? 'Summary' : current === 'methodology' ? 'Scoring Methodology' : 'AI Suitability Scorecard');
 
   return (
     <div className="layout">
@@ -156,6 +157,9 @@ export default function App() {
       />
 
       <div className="content">
+        {current === 'home' && (
+          <HomePage onEnter={() => handleSelect(1)} />
+        )}
         {current === 'summary' && (
           <SummaryView
             workflows={workflows}

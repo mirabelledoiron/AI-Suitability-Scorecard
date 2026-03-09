@@ -2,7 +2,7 @@ export type OptionScore = 1 | 3 | 5;
 
 export type CategoryKey = 'no-fit' | 'automation' | 'ai-assisted' | 'ai-system';
 
-export type CurrentView = number | 'summary' | 'methodology';
+export type CurrentView = number | 'summary' | 'methodology' | 'home';
 
 export interface WorkflowOption {
   label: string;
